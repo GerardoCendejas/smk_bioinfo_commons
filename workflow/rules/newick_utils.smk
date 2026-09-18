@@ -52,7 +52,7 @@ rule nwku_plot_tree_color_tip:
         r_bin = "Rscript",
         script = get_script("newick_utils/plot_tree_color_tips.R"),
         rooted = "-r", # "-r" Plot rooted tree
-        node_labels = "", # "-n" Plot node labels
+        node_labels = "", # "-n" Plot node labels (support)
         size = 10, # Size of the output image in inches
         dpi = 300, # DPI of the output image
     conda:

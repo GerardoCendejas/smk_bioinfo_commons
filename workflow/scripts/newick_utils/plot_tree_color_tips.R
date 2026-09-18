@@ -81,7 +81,10 @@ if (!is.null(opt$map)) {
 
 # Node labels (if requested)
 if (opt$node_labels){
-    p <- p + geom_text2(aes(subset=!isTip, label=label), hjust=-0.3, size=2)
+    p <- p + geom_text2(aes(subset = !isTip & !is.na(as.numeric(label)), 
+                            label = round(as.numeric(label), 2)), 
+                        hjust = -0.3, size = 2)
+
 }
 
 p <- p +
