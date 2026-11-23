@@ -44,7 +44,7 @@ rule genomics_general_phyml_sliding_window:
     # input:
     #    geno = "input.geno.gz"
     
-    output:
+    # output:
         # trees_g = "results/genomics_general_phyml_sliding_window/{prefix}.trees.gz",
         # The tsv is also and output, but was not included when first running the rule
         # Add it here for completeness when moving to commons
