@@ -42,8 +42,8 @@ rule bcftools_filter_samples_flexible:
     #     bcf = "path/to/input.bcf",
     #     pop_map = "data/metadata.tsv"
     # output:
-    #     bcf = "results/genotypes/filtered/{prefix}.vcf.gz",
-    #     csi = "results/genotypes/filtered/{prefix}.vcf.gz.csi"
+    #     bcf = "results/genotypes/filtered/{prefix}.bcf",
+    #     csi = "results/genotypes/filtered/{prefix}.bcf.csi"
     # log:
     #     "logs/bcftools_filter/{prefix}.log"
     threads: 4
@@ -53,9 +53,9 @@ rule bcftools_filter_samples_flexible:
         get_env("bcftools")
     shell:
         """
-        REGEX=$(echo "{params.species_list}" | sed 's/,/|/g' | sed 's/^/(/' | sed 's/$/)/')
-
-        awk -v rel="$REGEX" '$2 ~ rel {{print $1}}' {input.pop_map} > {output.bcf}.tmp_list
+        for sp in {params.species_list}; do
+            awk -v sp="$sp" '$2 == sp {{print $1}}' {input.pop_map}
+        done > {output.bcf}.tmp_list
 
         bcftools view \
         --threads {threads} \
@@ -68,7 +68,6 @@ rule bcftools_filter_samples_flexible:
 
         rm {output.bcf}.tmp_list
         """
-
 
 rule bcftools_filter_informative:
     """
